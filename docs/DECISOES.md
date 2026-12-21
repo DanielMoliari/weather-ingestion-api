@@ -59,7 +59,7 @@ O desenho não depende do framework: serviços, repositórios, cliente da OpenWe
 
 ## 3. E se a escala fosse outra?
 
-Hoje são poucas cidades e uma leitura a cada 10 minutos. Por cidade e por ano dá ~52 mil observações, ~2,9 mil leituras de qualidade do ar (uma por hora) e uma janela fixa de 40 pontos de previsão. O que não fiz foi escolha minha, e cada linha traz o gatilho que a justificaria.
+Hoje são poucas cidades e uma leitura a cada 10 minutos. Por cidade e por ano dá até ~52 mil observações, outras ~52 mil leituras de qualidade do ar (o `dt` da OpenWeather avança a cada ~10 minutos nas duas) e ~2,9 mil pontos de previsão (8 horários novos por dia; os que já passaram ficam). O que não fiz foi escolha minha, e cada linha traz o gatilho que a justificaria.
 
 | O que não fiz | Gatilho | Como seria |
 | --- | --- | --- |
