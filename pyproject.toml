@@ -45,7 +45,7 @@ ignore = ["PLR0913", "PLR2004", "S311"]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
 module = ["asyncpg.*"]
