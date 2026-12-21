@@ -7,7 +7,7 @@ from sqlalchemy import Date, Numeric, cast, column, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from weather_api.db.models import AirQualityReading, ForecastEntry, WeatherObservation
+from weather_api.db.models import AirQualityReading, ForecastEntry, Location, WeatherObservation
 
 
 @dataclass(frozen=True)
@@ -185,6 +185,34 @@ class ReadingsRepository:
             stmt = stmt.where(AirQualityReading.observed_at < before)
         stmt = stmt.order_by(AirQualityReading.observed_at.desc()).limit(limit)
         return list((await self._session.scalars(stmt)).all())
+
+    async def overview(
+        self,
+    ) -> list[tuple[Location, WeatherObservation | None, AirQualityReading | None]]:
+        latest_observation = (
+            select(WeatherObservation.id)
+            .where(WeatherObservation.location_id == Location.id)
+            .order_by(WeatherObservation.observed_at.desc())
+            .limit(1)
+            .correlate(Location)
+            .scalar_subquery()
+        )
+        latest_air = (
+            select(AirQualityReading.id)
+            .where(AirQualityReading.location_id == Location.id)
+            .order_by(AirQualityReading.observed_at.desc())
+            .limit(1)
+            .correlate(Location)
+            .scalar_subquery()
+        )
+        stmt = (
+            select(Location, WeatherObservation, AirQualityReading)
+            .outerjoin(WeatherObservation, WeatherObservation.id == latest_observation)
+            .outerjoin(AirQualityReading, AirQualityReading.id == latest_air)
+            .order_by(Location.name, Location.id)
+        )
+        result = await self._session.execute(stmt)
+        return [(row[0], row[1], row[2]) for row in result.all()]
 
     async def latest_air_quality(self, location_id: int) -> AirQualityReading | None:
         rows = await self.list_air_quality(location_id, start=None, end=None, before=None, limit=1)

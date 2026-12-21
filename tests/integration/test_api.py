@@ -435,7 +435,7 @@ async def test_health_endpoints(client: httpx.AsyncClient) -> None:
 async def test_openapi_documents_every_route(client: httpx.AsyncClient) -> None:
     spec = (await client.get("/openapi.json")).json()
 
-    assert len(spec["paths"]) == 17
+    assert len(spec["paths"]) == 18
     assert "Problem" in spec["components"]["schemas"]
 
 
@@ -474,3 +474,23 @@ async def test_coordinates_are_rounded_so_near_duplicates_collapse(
     assert (first.json()["latitude"], first.json()["longitude"]) == (-22.9068, -43.1729)
     assert second.status_code == 200
     assert second.json()["id"] == first.json()["id"]
+
+
+async def test_overview_lists_every_location_with_its_latest_readings(
+    client: httpx.AsyncClient, sessionmaker: async_sessionmaker[AsyncSession]
+) -> None:
+    with_data = await create(client, {"city": "Recife,BR"})
+    without_data = await create(client, {"city": "Lisboa,PT"}, ingest=False)
+    async with sessionmaker() as session, session.begin():
+        await ReadingsRepository(session).insert_observation(
+            observation(with_data["id"], datetime(2000, 1, 1, tzinfo=UTC), -5.0)
+        )
+
+    response = await client.get("/api/v1/overview")
+
+    items = {item["location"]["id"]: item for item in response.json()["items"]}
+    assert [item["location"]["name"] for item in response.json()["items"]] == ["Lisboa", "Recife"]
+    assert items[with_data["id"]]["weather"]["temperature_c"] != -5.0
+    assert 1 <= items[with_data["id"]]["air_quality"]["aqi"] <= 5
+    assert items[without_data["id"]]["weather"] is None
+    assert items[without_data["id"]]["air_quality"] is None

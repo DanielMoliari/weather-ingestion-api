@@ -335,6 +335,24 @@
               ]
             }
           }
+        },
+        {
+          "name": "Todas as localizações com a última observação e a última qualidade do ar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "overview"
+              ]
+            }
+          }
         }
       ]
     },

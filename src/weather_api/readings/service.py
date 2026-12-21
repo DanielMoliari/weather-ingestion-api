@@ -41,6 +41,12 @@ class ReadingsService:
                 location_id, start=start, end=end, before=before, limit=limit
             )
 
+    async def overview(
+        self,
+    ) -> list[tuple[Location, WeatherObservation | None, AirQualityReading | None]]:
+        async with self._sessionmaker() as session:
+            return await ReadingsRepository(session).overview()
+
     async def latest_observation(self, location_id: int) -> WeatherObservation:
         async with self._sessionmaker() as session:
             await self._location(session, location_id)

@@ -12,6 +12,7 @@ from weather_api.http.problems import Problem, install_problem_handlers
 from weather_api.ingestion import router as ingestion_router
 from weather_api.locations import router as locations_router
 from weather_api.logging import configure_logging
+from weather_api.readings import overview
 from weather_api.readings import router as readings_router
 
 DESCRIPTION = """
@@ -66,6 +67,7 @@ def create_app(
     api = APIRouter(prefix="/api/v1", responses=_ERROR_RESPONSES)
     api.include_router(locations_router.router)
     api.include_router(readings_router.router)
+    api.include_router(overview.router)
     api.include_router(ingestion_router.router)
     api.include_router(geocoding.router)
     app.include_router(api)

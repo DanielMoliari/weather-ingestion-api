@@ -2,6 +2,8 @@ from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from weather_api.locations.schemas import LocationOut
+
 
 class _FromOrm(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -122,3 +124,13 @@ class BackfillResponse(BaseModel):
     days: int
     inserted: int
     unchanged: int
+
+
+class OverviewItem(BaseModel):
+    location: LocationOut
+    weather: ObservationOut | None = Field(description="Última observação; vazio até a 1a coleta")
+    air_quality: AirQualityOut | None = Field(description="Última medição de qualidade do ar")
+
+
+class OverviewResponse(BaseModel):
+    items: list[OverviewItem]

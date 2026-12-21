@@ -1256,6 +1256,77 @@
         }
       }
     },
+    "/api/v1/overview": {
+      "get": {
+        "tags": [
+          "Dados climáticos"
+        ],
+        "summary": "Todas as localizações com a última observação e a última qualidade do ar",
+        "operationId": "overview_api_v1_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token de administração ausente ou inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Falha na OpenWeather",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependência indisponível",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/ingestions": {
       "post": {
         "tags": [
@@ -1867,7 +1938,19 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Banco inacessível",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
               }
             }
           }
@@ -2857,6 +2940,58 @@
         ],
         "title": "ObservationPage"
       },
+      "OverviewItem": {
+        "properties": {
+          "location": {
+            "$ref": "#/components/schemas/LocationOut"
+          },
+          "weather": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObservationOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Última observação; vazio até a 1a coleta"
+          },
+          "air_quality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AirQualityOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Última medição de qualidade do ar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location",
+          "weather",
+          "air_quality"
+        ],
+        "title": "OverviewItem"
+      },
+      "OverviewResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OverviewItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "OverviewResponse"
+      },
       "Problem": {
         "properties": {
           "type": {
@@ -2932,6 +3067,41 @@
           "code"
         ],
         "title": "Problem"
+      },
+      "Readiness": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Database"
+          },
+          "openweather_mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "fake"
+            ],
+            "title": "Openweather Mode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "database",
+          "openweather_mode"
+        ],
+        "title": "Readiness"
       },
       "ZipLocation": {
         "properties": {
