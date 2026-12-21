@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@theme inline {
+    --color-temp: var(--temp);
+    --color-rain: var(--rain);
+    --color-paper: var(--paper);
+    --font-heading: var(--font-sans);
+    --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --paper: #f4f2ed;
+    --background: #f4f2ed;
+    --foreground: #16181d;
+    --card: #fdfcfa;
+    --card-foreground: #16181d;
+    --popover: #fdfcfa;
+    --popover-foreground: #16181d;
+    --primary: #16181d;
+    --primary-foreground: #f4f2ed;
+    --secondary: #ebe8e1;
+    --secondary-foreground: #16181d;
+    --muted: #ebe8e1;
+    --muted-foreground: #62666f;
+    --accent: #ebe8e1;
+    --accent-foreground: #16181d;
+    --destructive: #c2381c;
+    --border: #e2ded4;
+    --input: #d9d4c8;
+    --ring: #2f6fde;
+    --temp: #df5a2c;
+    --rain: #3a78cf;
+    --chart-1: #df5a2c;
+    --chart-2: #3a78cf;
+    --chart-3: #8a8f98;
+    --chart-4: #4f9d69;
+    --chart-5: #7d5bbf;
+    --radius: 0.75rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  .num {
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.rise {
+  animation: rise 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
