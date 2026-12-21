@@ -1,0 +1,35 @@
+x-logging: &logging
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-live: &live
+  OPENWEATHER_MODE: live
+
+services:
+  db:
+    <<: *logging
+    ports: !reset []
+
+  migrate:
+    <<: *logging
+    environment:
+      <<: *live
+
+  api:
+    <<: *logging
+    ports: !reset []
+    environment:
+      <<: *live
+
+  worker:
+    <<: *logging
+    environment:
+      <<: *live
+
+  web:
+    <<: *logging
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"

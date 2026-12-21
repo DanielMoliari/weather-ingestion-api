@@ -156,6 +156,7 @@ web/                         painel: React + Vite, servido por Nginx (Dockerfile
 ├── src/api/                 cliente tipado; schema.d.ts é gerado do OpenAPI
 ├── src/components/          cartões, lista, gráfico e formulário
 └── src/lib/                 formatação (fuso, unidades, faixas de poluentes) e testes
+deploy/nginx.conf            vhost do Nginx da VPS (HTTPS, limite de escrita)
 tests/unit/                  sem banco e sem rede
 tests/integration/           contra PostgreSQL real
 tests/fixtures/samples/      exemplos da documentação (valores fixos)

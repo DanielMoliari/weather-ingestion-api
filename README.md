@@ -4,6 +4,8 @@ Busca clima atual, previsão de 5 dias (passos de 3 h) e qualidade do ar na [Ope
 
 Um worker coleta todas as cidades a cada 10 minutos. Acrescentei, fora do enunciado, um painel em React servido por Nginx para ver os dados sem abrir o Swagger. Swagger fica em `/docs`, ReDoc em `/redoc` e a coleção do Postman em [`docs/postman_collection.json`](docs/postman_collection.json).
 
+Está no ar em **https://clima.72.60.150.215.nip.io** (painel, e a API em `/docs`).
+
 ## Como rodar
 
 Pré-requisitos: Docker com Compose v2 e uma chave gratuita da OpenWeather (crie em https://home.openweathermap.org/api_keys; uma chave nova pode levar até 2 horas para ativar).
@@ -144,6 +146,18 @@ Outros alvos do `Makefile`: `make up`, `make down`, `make logs`, `make check-ope
 | `ADMIN_TOKEN`                        | vazio                             | Se definido, protege `POST` e `DELETE`            |
 | `POSTGRES_*`, `API_PORT`, `WEB_PORT` | `weather`, `5432`, `8000`, `8080` | Banco e portas                                    |
 | `LOG_LEVEL`, `LOG_FORMAT`            | `INFO`, `json`                    | Logs estruturados (`text` para ler no terminal)   |
+
+## Em produção
+
+Rodo numa VPS pequena (1 vCPU, 4 GB) que já hospeda outros sites, então o projeto entra sem mexer no que existe:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+```
+
+O [`docker-compose.prod.yml`](docker-compose.prod.yml) muda só o necessário: força `OPENWEATHER_MODE=live` (sem chave a aplicação não sobe, em vez de servir dados simulados), tira as portas do banco e da API do host, publica o painel só em `127.0.0.1` e limita o tamanho dos logs. O Nginx do host termina o HTTPS (Let's Encrypt, domínio do nip.io) e repassa para o painel; a configuração está em [`deploy/nginx.conf`](deploy/nginx.conf).
+
+Como a demonstração é pública e a cota da OpenWeather é minha, o Nginx limita `POST` a 6 por minuto por IP e recusa `DELETE` e o backfill. Cadastrar cidade e coletar agora continuam abertos para quem quiser testar.
 
 ## Onde ler mais
 
