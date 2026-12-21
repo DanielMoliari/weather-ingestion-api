@@ -157,7 +157,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --
 
 O [`docker-compose.prod.yml`](docker-compose.prod.yml) muda só o necessário: força `OPENWEATHER_MODE=live` (sem chave a aplicação não sobe, em vez de servir dados simulados), tira as portas do banco e da API do host, publica o painel só em `127.0.0.1` e limita o tamanho dos logs. O Nginx do host termina o HTTPS (Let's Encrypt, domínio do nip.io) e repassa para o painel; a configuração está em [`deploy/nginx.conf`](deploy/nginx.conf).
 
-Como a demonstração é pública e a cota da OpenWeather é minha, o Nginx limita `POST` a 6 por minuto por IP e recusa `DELETE` e o backfill. Cadastrar cidade e coletar agora continuam abertos para quem quiser testar.
+Como a demonstração é pública e a cota da OpenWeather é minha, o Nginx limita `POST` a 6 por minuto por IP, limita a 10 as leituras que consultam a OpenWeather na hora (geocodificação e previsão de qualidade do ar) e recusa `DELETE` e o backfill. Cadastrar cidade e coletar agora continuam abertos para quem quiser testar.
 
 ## Onde ler mais
 
